@@ -1,10 +1,16 @@
 {
+  "name": "ponte-3-contas-birthub-360",
+  "version": "9.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "pretest": "npm run build",
     "test": "node --test",
     "dev": "npm run build && node local/preview.mjs",
-    "local": "node local/serve.mjs"
+    "local": "npm run build && node local/serve.mjs"
   }
 }

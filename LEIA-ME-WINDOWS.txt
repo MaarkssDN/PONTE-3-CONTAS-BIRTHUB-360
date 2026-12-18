@@ -1,9 +1,9 @@
-PONTE 3 CONTAS — V8 LOCAL
+PONTE 3 CONTAS — V9 LOCAL
 1. Requer Node.js 24 ou superior; não exige npm install, Docker ou API externa.
 2. Execute Abrir-Ponte-Local.cmd e defina uma senha de 12 caracteres ou mais.
 3. Abra http://127.0.0.1:4318/ no Chrome e informe o usuário marcelo e a senha local.
-4. A janela do terminal deve ficar aberta. Ctrl+C desliga a Ponte; o SQLite é preservado em %LOCALAPPDATA%\BirthHub360\Ponte3Contas.
-5. Instalação independente, restrita ao computador. Não apaga, envia, sincroniza ou importa nada no Sites, no GitHub ou nos Muse.
-6. A base começa vazia. O banco hospedado e os acessos reais das três contas não integram o pacote. Não use o iniciador como produção compartilhada.
-7. Para backup local com cópia dos arquivos, desligue o servidor primeiro ou use uma ferramenta de backup SQLite.
-8. Use Ver exemplo preenchido no painel para ver casos ilustrativos sem gravar. Para o teste técnico: node scripts/build.mjs e node --test.
+4. A janela do terminal deve ficar aberta. Ctrl+C desliga a Ponte fazendo checkpoint seguro do SQLite em %LOCALAPPDATA%\BirthHub360\Ponte3Contas.
+5. Instalação independente, restrita ao computador. Não apaga, envia, sincroniza ou importa nada no GitHub ou nos Muse.
+6. Para backup a quente sem desligar o servidor, use o botão "Backup SQLite" na área de Governança/Acessos (ou acesse /api/local/backup na visão de Marcelo).
+7. Para exportar ou importar filas em lote, use os botões de Exportar CSV/JSON e Importar Lote JSON no Kanban.
+8. Use "Ver exemplo preenchido" no painel para explorar dados ilustrativos sem gravar. Para validação técnica: npm test.
