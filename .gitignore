@@ -1,0 +1,8 @@
+.env*
+*.tar
+.wrangler/
+dist/
+dados-locais/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
