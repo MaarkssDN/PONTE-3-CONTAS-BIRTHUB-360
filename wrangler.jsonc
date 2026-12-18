@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ponte-3-contas-birthub-360",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "ADMIN_EMAIL": "marcelinhomarkss@gmail.com",
+    "FRAME_ANCESTORS": "'none'"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ponte-3-contas",
+      "database_id": "SUBSTITUA_PELO_ID_DO_SEU_D1",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}
