@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ponte 3 Contas · BirthHub 360</title>
+  <style nonce="__NONCE__">/*__STYLES__*/</style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <main id="loginMain">
+    <section id="login" class="box login" aria-labelledby="loginTitle">
+      <div class="login-art">
+        <div class="brand"><img src="__BRAND_LOGO__" alt="BirthHub 360" width="946" height="256"></div>
+        <h2>Central de repasses</h2>
+        <p>Organize o que sai, o que volta e o que precisa de atenção entre NYX, HYPERION e MEFESTO.</p>
+        <span class="pilot-scope">Ponte 3 Contas · V9</span>
+        <div class="login-ops" aria-label="Comandos da Ponte">
+          <span class="login-op team-hyperion"><i class="commander-portrait" aria-hidden="true"></i><b>HYPERION</b></span>
+          <span class="login-op team-nyx"><i class="commander-portrait" aria-hidden="true"></i><b>NYX</b></span>
+          <span class="login-op team-mefesto"><i class="commander-portrait" aria-hidden="true"></i><b>MEFESTO</b></span>
+        </div>
+      </div>
+      <div class="login-inner">
+        <h1 id="loginTitle">Ponte 3 Contas</h1>
+        <p class="subtitle">Entre no ambiente da sua conta.</p>
+        <p class="help">Use o código da sua conta da Ponte (`p3_...`). Os códigos de squad dos espaços internos não funcionam aqui.</p>
+        <form id="loginForm">
+          <label>Código da conta
+            <input id="code" type="password" autocomplete="off" required>
+          </label>
+          <div class="row">
+            <button class="btn primary">Entrar</button>
+          </div>
+        </form>
+        <p id="loginStatus" class="status" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="shell" id="app" hidden>
+    <aside class="rail" aria-label="Menu da Ponte">
+      <div class="brand"><img src="__BRAND_LOGO__" alt="BirthHub 360" width="946" height="256"></div>
+      <h2>Ponte 3 Contas</h2>
+      <nav id="railNav" aria-label="Navegação principal"></nav>
+      <div class="rail-foot">
+        <div id="who" class="role"></div>
+        <button class="btn" type="button" id="exit">Sair da conta</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <nav class="topnav" aria-label="Atalhos superiores">
+          <button type="button" id="topDashboard">Painel</button>
+          <button type="button" id="topRoutes">Rotas</button>
+          <button type="button" id="topPriority">Prioridades</button>
+        </nav>
+        <form id="quickSearch" role="search">
+          <input name="q" aria-label="Buscar repasse" placeholder="Buscar ID, título ou responsável (/)" maxlength="120">
+          <button class="btn icon-only" aria-label="Buscar" data-icon="search"></button>
+        </form>
+        <div class="top-right">
+          <span id="connection" class="conn" data-state="off" role="status">Aguardando atualização</span>
+          <button id="bell" class="btn" type="button" aria-label="Notificações">
+            <span data-icon="bell"></span><span class="bubble" id="badge">0</span>
+          </button>
+          <button id="theme" class="btn icon-only" data-icon="moon" type="button" aria-label="Alternar tema" aria-pressed="false"></button>
+          <button class="btn primary" id="newBtn" type="button"><span data-icon="plus"></span> Novo repasse</button>
+        </div>
+      </header>
+
+      <main id="conteudo" tabindex="-1">
+        <p id="status" class="status" role="status"></p>
+
+        <section id="pv-dashboard" data-view>
+          <header class="command">
+            <div class="command-mark" data-icon="route" aria-hidden="true"></div>
+            <div class="command-copy">
+              <h1 id="consoleTitle">Central de repasses</h1>
+              <p class="subtitle">O que travou, quem precisa agir e o que está pronto para voltar.</p>
+            </div>
+            <div class="command-actions">
+              <button id="commandBoard" class="btn primary" type="button"><span data-icon="board"></span> Abrir Kanban</button>
+            </div>
+          </header>
+
+          <p id="demoFlag" class="demo-flag" hidden>Dados ilustrativos. Nenhum cartão ou evento deste exemplo é gravado.</p>
+
+          <section class="signal" aria-label="Indicadores da fila">
+            <div class="signal-context">
+              <b id="dataScope">Dados locais</b>
+              <span id="lastMovement">Buscando último movimento…</span>
+            </div>
+            <div class="signal-scan">
+              <button id="blockedSignal" class="signal-button" type="button">
+                <span data-icon="alert"></span>
+                <strong id="mapTotal" class="num">—</strong>
+                <span>Bloqueados</span>
+              </button>
+              <div class="signal-body">
+                <h2>Saúde da fila</h2>
+                <div id="metrics" class="ops-metrics" aria-label="Outros indicadores da fila"></div>
+                <div class="signal-guide">
+                  <span>Selecione um indicador para filtrar o Kanban.</span>
+                  <button id="demoMode" class="btn" type="button" aria-pressed="false">Ver exemplo preenchido</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="commanders-section" aria-labelledby="commandersTitle">
+            <header>
+              <h2 id="commandersTitle">Os três comandos</h2>
+              <p class="help">Abra um perfil para ver sua responsabilidade e a fila da conta.</p>
+            </header>
+            <div class="commanders-grid">
+              <button id="profileHyperion" class="commander-card team-hyperion" type="button" aria-label="Perfil de HYPERION">
+                <span class="commander-card-art" aria-hidden="true"></span>
+                <span class="commander-pane">
+                  <span class="commander-overline">000 <span>Execução</span></span>
+                  <strong>Hyperion</strong>
+                  <span class="commander-coord">00 Astra</span>
+                  <span class="commander-tail"><span><b id="repHyperion">—</b> em aberto</span><span class="profile-see">Ver perfil</span></span>
+                </span>
+              </button>
+              <button id="profileNyx" class="commander-card team-nyx" type="button" aria-label="Perfil de NYX">
+                <span class="commander-card-art" aria-hidden="true"></span>
+                <span class="commander-pane">
+                  <span class="commander-overline">001 <span>Auditoria</span></span>
+                  <strong>Nyx</strong>
+                  <span class="commander-coord">01 Ória</span>
+                  <span class="commander-tail"><span><b id="repNyx">—</b> em aberto</span><span class="profile-see">Ver perfil</span></span>
+                </span>
+              </button>
+              <button id="profileMefesto" class="commander-card team-mefesto" type="button" aria-label="Perfil de MEFESTO">
+                <span class="commander-card-art" aria-hidden="true"></span>
+                <span class="commander-pane">
+                  <span class="commander-overline">M00 <span>Recuperação</span></span>
+                  <strong>Mefesto</strong>
+                  <span class="commander-coord">Passivo de PRs</span>
+                  <span class="commander-tail"><span><b id="repMefesto">—</b> em aberto</span><span class="profile-see">Ver perfil</span></span>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <section id="routeMatrix" class="route-matrix" aria-labelledby="routeTitle" tabindex="-1">
+            <header>
+              <div>
+                <h2 id="routeTitle">Rotas encontradas</h2>
+                <p class="help">Cada card abre o Kanban entre a origem e o destino.</p>
+              </div>
+              <span id="routeMeta" class="pill">Escopo atual</span>
+            </header>
+            <div id="routes" class="route-list"></div>
+          </section>
+
+          <div class="ops-grid">
+            <div class="ops-stack">
+              <section id="triageBox" class="box ops-block" aria-labelledby="triageTitle" tabindex="-1">
+                <header>
+                  <div>
+                    <h2 id="triageTitle">Onde agir primeiro</h2>
+                    <p class="help">Bloqueios, prazos e repasses sem responsável.</p>
+                  </div>
+                  <span id="priorityCount" class="pill">—</span>
+                </header>
+                <div id="urgent" class="triage-list" aria-busy="true">
+                  <p class="empty">Consultando os repasses visíveis…</p>
+                </div>
+              </section>
+
+              <section class="box ops-block">
+                <header>
+                  <div>
+                    <h2>Entradas e encerramentos</h2>
+                    <p class="help">Movimento registrado nos últimos sete dias. Não é uma previsão.</p>
+                  </div>
+                  <span data-icon="chart"></span>
+                </header>
+                <div class="legend">
+                  <span><i class="legend-dot tone-c"></i>Entradas</span>
+                  <span><i class="legend-dot tone-v"></i>Encerramentos</span>
+                </div>
+                <div class="flowweek" id="flowweek"></div>
+              </section>
+
+              <section class="box ops-block">
+                <header>
+                  <div>
+                    <h2>Atividade recente</h2>
+                    <p class="help">Eventos registrados no seu escopo.</p>
+                  </div>
+                  <button type="button" class="btn" id="seeInbox">Ver todas</button>
+                </header>
+                <div id="recent" class="feed"></div>
+              </section>
+            </div>
+
+            <div class="ops-stack">
+              <section class="box ops-block">
+                <header>
+                  <div>
+                    <h2>Pressão da fila</h2>
+                    <p class="help">Tempo desde a abertura dos repasses não encerrados.</p>
+                  </div>
+                  <span data-icon="alert"></span>
+                </header>
+                <div id="ages" class="age-grid"></div>
+                <p id="ageNote" class="meta"></p>
+                <div id="lanePressure" class="box-sub"></div>
+              </section>
+
+              <section class="box ops-block">
+                <header>
+                  <div>
+                    <h2>Agenda de prazos</h2>
+                    <p class="help">Prazos registrados · horário de Brasília.</p>
+                  </div>
+                  <span data-icon="chart"></span>
+                </header>
+                <div id="forecast"></div>
+                <div id="workload" hidden></div>
+                <div id="actions" hidden></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section id="pv-board" data-view hidden>
+          <div class="title-row">
+            <div>
+              <h1>Kanban de repasses</h1>
+              <p class="subtitle">Acompanhe do envio ao encerramento. Abra um cartão para registrar etapas, comentários ou ajustes.</p>
+            </div>
+            <div class="row">
+              <button type="button" class="btn" id="exportCsv">Exportar CSV</button>
+              <button type="button" class="btn" id="exportJson">Exportar JSON</button>
+              <button type="button" class="btn" id="openImport">Importar lote</button>
+            </div>
+          </div>
+
+          <div class="box">
+            <div id="routeFilter" class="row" hidden>
+              <p id="routeFilterText" class="pill"></p>
+              <button class="btn" type="button" id="clearRoute">Limpar rota</button>
+            </div>
+            <form id="filter" class="filter-grid">
+              <input type="hidden" name="origin">
+              <input type="hidden" name="destination">
+              <label>Busca<input name="q" placeholder="ID, referência ou título" maxlength="120"></label>
+              <label>Caixa<select name="view"><option value="">Todas</option><option value="in">Recebidos</option><option value="out">Enviados</option></select></label>
+              <label>Conta<select name="account"><option value="">Todas</option></select></label>
+              <label>Etapa<select name="stage"><option value="">Todas</option></select></label>
+              <label>Prioridade<select name="priority"><option value="">Todas</option><option>P0</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></label>
+              <label>Tipo<select name="kind"><option value="">Todos</option></select></label>
+              <label>Alerta<select name="alert">
+                <option value="">Todos</option>
+                <option value="blocked">Bloqueados</option>
+                <option value="overdue">Vencidos</option>
+                <option value="dueSoon">A vencer</option>
+                <option value="stale">Estagnados (SLA)</option>
+                <option value="notStarted">Não iniciados</option>
+                <option value="noDue">Sem prazo</option>
+                <option value="open">Em aberto</option>
+                <option value="today">Vencem hoje</option>
+                <option value="upcoming">Próximos 3 dias</option>
+                <option value="later">Depois</option>
+              </select></label>
+              <label>Ordem<select name="sort"><option value="recent">Mais recentes</option><option value="urgent">Urgência (SLA/P0)</option></select></label>
+              <label class="switch"><input type="checkbox" id="showClosed"> Mostrar encerrados</label>
+              <button class="btn primary">Filtrar</button>
+            </form>
+            <div class="board-wrap" tabindex="0" role="region" aria-label="Colunas do Kanban, com rolagem horizontal">
+              <div id="board" class="board"></div>
+            </div>
+            <div class="row paging">
+              <button id="prev" type="button" class="btn">Anterior</button>
+              <small id="page"></small>
+              <button id="next" type="button" class="btn">Próxima</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="pv-alerts" data-view hidden>
+          <div class="title-row">
+            <div>
+              <h1>Alertas da fila</h1>
+              <p class="subtitle">Condições persistentes da fila e estagnação (SLA), separadas dos eventos de notificação.</p>
+            </div>
+          </div>
+          <section class="box">
+            <h2>O que exige atenção</h2>
+            <div id="alertList" class="action-list"></div>
+          </section>
+        </section>
+
+        <section id="pv-notifications" data-view hidden>
+          <div class="title-row">
+            <div>
+              <h1>Notificações</h1>
+              <p class="subtitle">Recebimentos, mudanças de etapa, comentários e devolutivas no seu escopo.</p>
+            </div>
+            <button type="button" class="btn" id="readAll">Marcar como lidas</button>
+          </div>
+          <section class="box">
+            <h2>Últimos eventos</h2>
+            <p class="help">Até 50 eventos. A marcação de leitura fica salva neste navegador.</p>
+            <div id="feed" class="feed"></div>
+          </section>
+        </section>
+
+        <section id="pv-automations" data-view hidden>
+          <div class="title-row">
+            <div>
+              <h1>Automações</h1>
+              <p class="subtitle">Acompanhe mudanças em tempo real (SSE local ou polling) enquanto a Ponte estiver aberta.</p>
+            </div>
+          </div>
+          <section class="box">
+            <h2>Regras deste navegador</h2>
+            <div class="rule-list">
+              <div class="rule">
+                <div><strong>Atualizar dados automaticamente</strong><small>Mantém métricas, fila e eventos sincronizados sem criar nem mover cartões.</small></div>
+                <label class="switch"><input type="checkbox" id="autoPoll"> Ativa</label>
+              </div>
+              <div class="rule">
+                <div><strong>Avisar sobre novos eventos</strong><small>Mostra um aviso breve nesta aba para eventos detectados e ainda não vistos.</small></div>
+                <label class="switch"><input type="checkbox" id="autoEvents"> Ativa</label>
+              </div>
+              <div class="rule">
+                <div><strong>Sinalizar novos riscos de prazo</strong><small>Avisa quando aumentarem os vencidos, estagnados ou próximos do prazo.</small></div>
+                <label class="switch"><input type="checkbox" id="autoRisk"> Ativa</label>
+              </div>
+            </div>
+            <p id="lastCheck" class="help" role="status"></p>
+            <button type="button" class="btn" id="forceRefresh">Atualizar agora (R)</button>
+            <p class="help">Não envia avisos fora da Ponte e não roda com a aba fechada. Não autoriza GitHub, G4 ou publicação.</p>
+          </section>
+        </section>
+
+        <section id="pv-access" data-view hidden>
+          <div class="title-row">
+            <div>
+              <h1>Acessos e governança</h1>
+              <p class="subtitle">Rotação com janela de graça de 2 horas, revogação imediata e backup local a quente.</p>
+            </div>
+            <button type="button" class="btn" id="localBackup">Backup SQLite</button>
+          </div>
+          <section class="box">
+            <h2>Controle de acesso</h2>
+            <p class="help">O código aparece só ao gerar. Ao rotacionar, a chave anterior continua válida por até 2h (salvo se marcada substituição imediata).</p>
+            <form id="keyForm" class="form-grid">
+              <div class="fields">
+                <label>Conta<select name="role"><option>NYX</option><option>HYPERION</option><option>MEFESTO</option></select></label>
+                <label>Validade em horas<input name="hours" type="number" min="1" max="168" value="24" required></label>
+                <label class="switch"><input type="checkbox" name="immediate" value="1"> Cortar chave anterior imediatamente</label>
+              </div>
+              <div class="row">
+                <button class="btn primary" value="gen">Gerar ou rotacionar</button>
+                <button class="btn" value="revoke">Revogar acesso</button>
+              </div>
+            </form>
+            <div id="keys" class="help"></div>
+            <div id="keyOut" hidden>
+              <label>Código recém-gerado<input id="keyValue" type="password" readonly></label>
+              <div class="row">
+                <button class="btn" id="reveal" type="button">Mostrar / ocultar</button>
+                <button class="btn" id="copyKey" type="button">Copiar código</button>
+              </div>
+            </div>
+            <div class="box-sub">
+              <h3>Auditoria recente de acessos</h3>
+              <div id="accessAudit" class="feed"></div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="new" aria-labelledby="newTitle">
+    <header>
+      <h2 id="newTitle">Novo repasse</h2>
+      <button type="button" class="btn" id="closeNew">Fechar</button>
+    </header>
+    <p class="help">Use o ID do trabalho no espaço de origem. Um repasse não envia código ou aprova execução.</p>
+    <form id="newForm" class="form-grid">
+      <div class="fields">
+        <label>Destino<select name="destination" required></select></label>
+        <label>ID de origem<input name="reference" maxlength="96" required></label>
+        <label>Tipo<select name="kind" id="newKind">
+          <option>Auditoria G4</option><option>Correção</option><option>Dependência</option><option>Evidência</option><option>Ressalva</option><option>Decisão</option><option>Outro</option>
+        </select></label>
+        <label>Prioridade<select name="priority"><option>P2</option><option>P0</option><option>P1</option><option>P3</option><option>P4</option></select></label>
+        <label>Prazo (opcional)<input name="due" type="date"></label>
+      </div>
+      <label>Título<input name="title" maxlength="140" required></label>
+      <label>
+        <span class="label-row"><span>Ação esperada</span><button type="button" class="btn btn-xs" id="applyTemplate">Aplicar modelo</button></span>
+        <textarea name="action" maxlength="2000" required></textarea>
+      </label>
+      <label>Link HTTPS de evidência principal (opcional)<input name="evidence" type="url" maxlength="700" placeholder="https://github.com/..."></label>
+      <label>Evidências extras — 1 link HTTPS por linha (opcional)<textarea name="extraEvidences" rows="2" placeholder="https://github.com/.../pull/123"></textarea></label>
+      <p id="newErr" class="status" role="status"></p>
+      <div class="row"><button class="btn primary">Enviar repasse</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detail" aria-labelledby="detailTitle">
+    <header>
+      <h2 id="detailTitle"></h2>
+      <div class="row">
+        <button type="button" id="copyHandoff" class="btn">Copiar Handoff (MD)</button>
+        <button type="button" id="closeDetail" class="btn">Fechar</button>
+      </div>
+    </header>
+    <div id="detailBody"></div>
+    <p id="detailErr" class="status" role="status"></p>
+
+    <form id="moveForm" class="form-grid box-sub" hidden>
+      <h3>Registrar transição de etapa</h3>
+      <div class="fields">
+        <label>Próxima etapa<select name="status" required></select></label>
+        <label>Responsável ou squad<input name="assignee" maxlength="100"></label>
+      </div>
+      <label>Motivo, próxima ação ou devolutiva<textarea name="note" maxlength="2000" required></textarea></label>
+      <div class="row"><button class="btn primary">Registrar etapa</button></div>
+    </form>
+
+    <form id="commentForm" class="form-grid box-sub" hidden>
+      <h3>Adicionar comentário ou evidência</h3>
+      <label>Comentário / diretriz<textarea name="note" maxlength="2000" required placeholder="Registre atualização, dúvida ou diretriz executiva sem alterar a etapa."></textarea></label>
+      <label>Novo link HTTPS de evidência (opcional)<input name="evidence" type="url" maxlength="700" placeholder="https://..."></label>
+      <div class="row"><button class="btn">Salvar comentário</button></div>
+    </form>
+
+    <details id="editWrap" class="box-sub" hidden>
+      <summary class="btn">Editar metadados (prazo, prioridade, dono, evidência)</summary>
+      <form id="editForm" class="form-grid" style="margin-top:.75rem">
+        <div class="fields">
+          <label>Prioridade<select name="priority"><option>P0</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></label>
+          <label>Prazo<input name="due" type="date"></label>
+          <label>Responsável / squad<input name="assignee" maxlength="100"></label>
+        </div>
+        <label>Anexar link HTTPS adicional (opcional)<input name="evidence" type="url" maxlength="700" placeholder="https://..."></label>
+        <label>Motivo da alteração (opcional)<input name="note" maxlength="500" placeholder="Se vazio, o resumo das mudanças é gerado automaticamente."></label>
+        <div class="row"><button class="btn primary">Salvar alterações</button></div>
+      </form>
+    </details>
+  </dialog>
+
+  <dialog id="importDialog" aria-labelledby="importTitle">
+    <header>
+      <h2 id="importTitle">Importar repasses em lote (JSON)</h2>
+      <button type="button" class="btn" id="closeImport">Fechar</button>
+    </header>
+    <p class="help">Cole um array JSON de até 100 repasses (idempotente por <code>origin + reference</code>). Na visão de Marcelo, informe <code>origin</code> em cada item.</p>
+    <form id="importForm" class="form-grid">
+      <label>JSON dos repasses
+        <textarea name="payload" rows="8" required placeholder='[{"origin":"HYPERION","destination":"NYX","reference":"PR-853","title":"Auditoria G4 PR #853","kind":"Auditoria G4","priority":"P0","action":"Validar correção de build.","due":"2026-12-20"}]'></textarea>
+      </label>
+      <p id="importErr" class="status" role="status"></p>
+      <div class="row"><button class="btn primary">Importar lote</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="profile" aria-labelledby="profileTitle">
+    <header>
+      <h2 id="profileTitle"></h2>
+      <button type="button" class="btn" id="closeProfile">Fechar</button>
+    </header>
+    <div id="profileBody"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script nonce="__NONCE__">/*__APP_JS__*/</script>
+</body>
+</html>
